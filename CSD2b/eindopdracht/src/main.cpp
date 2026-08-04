@@ -3,7 +3,7 @@
 #include "saw.h"
 #include <iostream>
 #include <thread>
-#include "jack_module.h"
+#include "audio_module.h"
 #include "math.h"
 #include "tripleosc.h"
 #include "utils.h"
@@ -82,7 +82,7 @@ public:
     std::cout << "\nsamplerate: " << samplerate << "\n";
   }
 
-  void process(AudioBuffer buffer) override {
+  void process(SampleBuffer buffer) override {
     for (int i = 0; i < buffer.numFrames; ++i) {
       // write sample to buffer at channel 0, amp = 0.25
       //buffer.outputChannels[0][i] = sine.getSample();
@@ -130,11 +130,11 @@ int main(int argc,char **argv)
   mg->addNote(64, 0.25, 0.4);
   mg->addNote(67, 0.25, 0.6);
   mg->addNote(72, 0.25, 1);
-  auto jackModule = JackModule { callback };
+  auto audioModule = AudioModule { callback };
   float master = 0.3f;
   mg->setAmplitude(master);
 
-  jackModule.init (0, 1);
+  audioModule.init (0, 1);
 
   sleep(1);
   mg->clear();

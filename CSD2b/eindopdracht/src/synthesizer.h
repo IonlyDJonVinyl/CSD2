@@ -28,7 +28,8 @@ public:
         return frequency;
     }
     float calcNote(float frequency) {
-        float distanceFromA4 = std::pow((frequency / a4Frequency), 1.0f/distanceFromA4);
+        // number of semitones between the given frequency and A4
+        float distanceFromA4 = 12.0f * std::log2(frequency / a4Frequency);
         return distanceFromA4 + 69;
     }
 

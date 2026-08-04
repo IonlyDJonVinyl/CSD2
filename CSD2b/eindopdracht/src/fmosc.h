@@ -2,14 +2,14 @@
 #define _FMOSC_H_
 #include <iostream>
 #include <cmath>
-#include "oscillator.h"
+#include "synthesizer.h"
 
 class Fmosc:public Synthesizer
 {
 public:
    Fmosc(Oscillator* oscillator, Oscillator* modulator, float samplerate = 44100);
-   void tick();
-   void setNote(int note);
+   void tick() override;
+   void setNote(int note) override;
 
 
 private:

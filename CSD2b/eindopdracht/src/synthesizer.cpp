@@ -1,7 +1,9 @@
 #include "synthesizer.h"
 #include <cmath>
 
-Synthesizer::Synthesizer(float sampleRate) : Oscillator(calcFrequency(this->note), sampleRate) {
+// The note member does not exist yet while the base class is being constructed,
+// so start at A4 here. setNote() retunes the synth afterwards.
+Synthesizer::Synthesizer(float sampleRate) : Oscillator(a4Frequency, sampleRate) {
 
 }
 

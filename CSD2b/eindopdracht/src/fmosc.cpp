@@ -19,5 +19,5 @@ void Fmosc::tick() {
 
 void Fmosc::setNote(int note) {
     Synthesizer::setNote(note); //Set note of synthesizer
-        oscillator->setFrequency(calcFrequency(note+offsets[i])); //Calculate new frequency for each oscillator
+    oscillator->setFrequency(calcFrequency(note)); //Carrier follows the note
 }

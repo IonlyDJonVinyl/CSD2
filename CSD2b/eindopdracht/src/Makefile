@@ -1,6 +1,7 @@
 CXX= g++
 CXXFLAGS = -I/usr/local/include -Wall -std=c++17
-LDFLAGS= -ljack
+# CoreAudio is used for the output, see audio_module.h
+LDFLAGS= -framework AudioToolbox -framework CoreFoundation
 SOURCE=oscillator.o sine.o main.o saw.o square.o tripleosc.o synthesizer.o modulator.o fmosc.o
 TARGET=synth
 
