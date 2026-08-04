@@ -1,0 +1,20 @@
+# build output
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+cmake-build-debug/
+build/
+
+# python
+__pycache__/
+*.pyc
+
+# gegenereerde beats
+*.mid
+*.midi
+
+# editor / os
+.DS_Store
+.idea/
