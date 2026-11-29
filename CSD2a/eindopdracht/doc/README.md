@@ -7,20 +7,26 @@ deze afspeelt met drie samples en op verzoek wegschrijft als MIDI-bestand.
 
 ## Draaien
 
+Maak eenmalig een virtual environment en installeer de twee benodigde packages:
+
 ```
 cd src
-python3 main.py
+/usr/bin/python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-Nodig: `simpleaudio` en `midiutil`.
+Daarna starten met:
 
 ```
-pip3 install simpleaudio midiutil
+.venv/bin/python main.py
 ```
 
-**Let op:** getest op macOS (Python 3.9). Op Windows crasht `simpleaudio` bij het
-snel achter elkaar afspelen van samples — dat is een bekend probleem in die
-library, niet in dit programma. Op macOS en Linux werkt het zoals bedoeld.
+Gebruik hiervoor Apple's eigen Python (`/usr/bin/python3`). `simpleaudio` crasht
+op nieuwere Python-versies, zoals de 3.12 van Homebrew, tijdens het afspelen.
+
+**Let op:** getest op macOS. Op Windows crasht `simpleaudio` bij het snel achter
+elkaar afspelen van samples - dat is een bekend probleem in die library, niet in
+dit programma. Op macOS en Linux werkt het zoals bedoeld.
 
 ## Gebruiksaanwijzing
 
