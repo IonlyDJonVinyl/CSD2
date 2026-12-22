@@ -26,7 +26,7 @@ op nieuwere Python-versies, zoals de 3.12 van Homebrew, tijdens het afspelen.
 
 **Let op:** getest op macOS. Op Windows crasht `simpleaudio` bij het snel achter
 elkaar afspelen van samples - dat is een bekend probleem in die library, niet in
-dit programma. Op macOS en Linux werkt het zoals bedoeld.
+dit programma. Op macOS werkt het zoals bedoeld.
 
 ## Gebruiksaanwijzing
 

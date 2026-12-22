@@ -32,7 +32,7 @@ Bij de herkansing heb ik AI gebruikt voor de code van de eindopdracht en de docu
 
 De focus ligt op het ritme en op hoe je door het programma loopt. Een maat wordt opgebouwd uit groepjes van 2 en 3, met de kick op het begin van elk groepje. Zonder die groepjes hoor je 7/8 al snel als een fout in plaats van als een maatsoort. De rest bouwt voort op opdracht 2 en 3, want ook daar ging het om durations, timestamps en samples op het juiste moment afspelen.
 
-Wat niet lekker ging was het afspelen zelf. De library simpleaudio werkte niet goed op Windows, dus draait het programma nu op mijn Mac. Dat had ik liever aan het begin geweten. Een volgende keer test ik eerst of een library het doet op de laptop waar ik op werk, en bouw ik daarna pas de rest.
+Wat niet lekker ging was het afspelen zelf. Voor school werkten we met simpleaudio, en bij mij deed die library het alleen op de Mac goed. Op Ubuntu werden sommige drivers van mijn laptop niet standaard ondersteund, en op Windows crashte het afspelen. Dat zoiets niet op elk systeem goed werkt wist ik wel, maar het voelde toch knullig, want ik had die library niet zelf uitgekozen. Het moest voor school. Uiteindelijk draait het programma nu op mijn Mac.
 
 ## Urenoverzicht
 
