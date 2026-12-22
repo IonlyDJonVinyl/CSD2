@@ -84,7 +84,7 @@ rate, maar wel snel genoeg om direct te horen.
                               +-----------+
 
    +--------------------+        +--------------+
-   | EnvelopeFollower   |        | AudioModule  |
+   | EnvelopeFollower   |        | JackModule   |
    +--------------------+        +--------------+
    | process()          |        | init()       |
    | getLevel()         |        +--------------+
@@ -134,11 +134,17 @@ subtiel naar extreem kunt gaan.
 
 ## Bouwen en draaien
 
+Het geluid gaat via JACK (`jack_module.h`), dus de JACK server moet eerst
+draaien.
+
 ```
 cd src
 make
 ./effects
 ```
+
+Op Windows (JACK2 + MinGW): `mingw32-make` en dan `effects.exe`. De Makefile
+zoekt JACK in `C:\Program Files\JACK2`.
 
 Commando's: `amount <0-1>` · `level` · `delay` · `chorus` · `tremolo` ·
 `shaper` · `q`
@@ -146,17 +152,12 @@ Commando's: `amount <0-1>` · `level` · `delay` · `chorus` · `tremolo` ·
 De laatste vier zetten dat effect in bypass, zodat je tijdens de demo kunt
 laten horen wat elk effect afzonderlijk doet.
 
-**Audio-input.** Het programma neemt het standaard input device. Met
-BlackHole als default input kun je het geluid van een andere applicatie erdoor
-sturen; met de ingebouwde microfoon als default input speel of zing je er
-direct in.
-
-## Audio backend
-
-Tijdens de lessen werd `jack_module.h` gebruikt. JACK staat niet op de machine
-waarop dit gebouwd is, daarom is er een eigen `audio_module.h` bijgeschreven
-met dezelfde interface, op CoreAudio. Input en output hebben elk hun eigen
-queue met een ring buffer ertussen, zodat ze niet op elkaar hoeven te wachten.
+**Audio-input.** Het programma verbindt zich met de eerste input van JACK
+(`system:capture_1`). Welk apparaat dat is stel je in bij het starten van de
+JACK server: een microfoon om er direct in te spelen of zingen, of een
+loopback device (zoals BlackHole) om het geluid van een andere applicatie
+erdoor te sturen. Er wordt één input gebruikt; beide output-kanalen krijgen
+dat signaal, de chorus maakt het stereo.
 
 ## Wat wel en niet is uitgewerkt
 

@@ -20,7 +20,7 @@
 #include <iostream>
 #include <string>
 
-#include "audio_module.h"
+#include "jack_module.h"
 #include "delay.h"
 #include "envelopefollower.h"
 #include "stereochorus.h"
@@ -55,7 +55,7 @@ public:
     std::cout << "samplerate: " << samplerate << "\n";
   }
 
-  void process(SampleBuffer buffer) override {
+  void process(AudioBuffer buffer) override {
     // --- analysis: how loud is the input right now ---
     for (int i = 0; i < buffer.numFrames; ++i) {
       follower.process(buffer.inputChannels[0][i]);
@@ -148,8 +148,9 @@ void toggle(std::atomic<bool> &flag, const std::string &name) {
 
 int main() {
   auto callback = EffectCallback{};
-  auto audioModule = AudioModule{callback};
-  audioModule.init(numChannels, numChannels);
+  auto jackModule = JackModule{callback};
+  // one input is enough: the second output channel reuses input channel 0
+  jackModule.init(1, numChannels);
 
   printManual();
 
