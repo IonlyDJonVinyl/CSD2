@@ -37,6 +37,7 @@
 #pragma once
 
 #include <jack/jack.h>
+#include <cstdlib>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -95,12 +96,11 @@ public:
 
     allocateBuffers();
 
+    prepareCallback();
     activateJackClient();
 
     connectInputs(inputClient);
     connectOutputs(outputClient);
-
-    prepareCallback();
   }
 
   /// Returns the sampling rate at which Jack is running. Only call this after `init()` has been called
@@ -168,7 +168,7 @@ private:
   static auto makePortsPtr(const char **ports) -> UniquePortsPtr {
     return {
       ports,
-      [](auto **p) { free(p); }
+      [](auto **p) { jack_free(p); }
     };
   }
 
@@ -247,7 +247,13 @@ private:
   }
 
   void openJackClient(std::string_view clientName) {
-    client = jack_client_open(clientName.data(), JackNoStartServer, nullptr);
+    const char *server = std::getenv("JACK_DEFAULT_SERVER");
+    if (server && *server) {
+      client = jack_client_open(clientName.data(),
+          static_cast<jack_options_t>(JackNoStartServer | JackServerName), nullptr, server);
+    } else {
+      client = jack_client_open(clientName.data(), JackNoStartServer, nullptr);
+    }
 
     if (client == nullptr) {
       throw std::runtime_error{"JACK server not running"};
@@ -269,13 +275,7 @@ private:
   }
 
   void end() {
-    jack_deactivate(client);
-
-    for (auto *port: inputPorts)
-      jack_port_disconnect(client, port);
-
-    for (auto *port: outputPorts)
-      jack_port_disconnect(client, port);
+    if (client) jack_client_close(client);
   }
 
   static void onJackShutdown(void *) {

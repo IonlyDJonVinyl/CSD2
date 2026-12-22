@@ -27,8 +27,6 @@ TripleOsc::TripleOsc(int note, int osc1, float off1, int osc2, float off2, int o
     offsets[2] = off3;
 
     setNote(note);
-    //Sine* sine = new Sine(calcFrequency(63), sampleRate);
-    //oscs[0] = sine;
 }
 
 TripleOsc::~TripleOsc() {

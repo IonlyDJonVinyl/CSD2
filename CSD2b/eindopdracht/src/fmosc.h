@@ -7,7 +7,9 @@
 class Fmosc:public Synthesizer
 {
 public:
-   Fmosc(Oscillator* oscillator, Oscillator* modulator, float samplerate = 44100);
+   // ratio = frequency of the modulator compared to the carrier,
+   // the amplitude of the modulator is the depth of the modulation
+   Fmosc(Oscillator* oscillator, Oscillator* modulator, float ratio = 2, float samplerate = 44100);
    void tick() override;
    void setNote(int note) override;
 
@@ -15,7 +17,7 @@ public:
 private:
    Oscillator* modulator;
    Oscillator* oscillator;
-   float modOffset = 0;
+   float ratio;
 
 };
 

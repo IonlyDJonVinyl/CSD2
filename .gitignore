@@ -4,6 +4,7 @@
 *.a
 *.so
 *.dylib
+*.exe
 cmake-build-debug/
 build/
 
