@@ -1,0 +1,3 @@
+[submodule "C++/liblo"]
+	path = C++/liblo
+	url = https://github.com/radarsat1/liblo.git

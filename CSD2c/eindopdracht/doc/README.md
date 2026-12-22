@@ -175,16 +175,8 @@ dat signaal, de chorus maakt het stereo.
 - `oscillator.*` en `sine.*` komen uit mijn CSD2b-project en zijn gebaseerd op
   de voorbeelden uit <https://github.com/ciskavriezenga/CSD_23-24>.
 
-## Tijdsbesteding
+## Status
 
-<!-- IN TE VULLEN - geef aan of het inclusief of exclusief lestijd is. -->
-
-## Reflectie en take-aways
-
-<!-- IN TE VULLEN - schrijf dit zelf.
-     Omdat dit individueel is uitgewerkt is er geen samenwerking om op te
-     reflecteren; benoem dat en reflecteer in plaats daarvan op je eigen proces:
-     - hoe ben je te werk gegaan?
-     - wat ging goed, wat niet?
-     - wat neem je hieruit mee?
--->
+Dit is een extra uitwerking uit 2026. Voor CSD2c lever ik mijn Minecraft project in.
+De code staat in `C++/MinecraftEffect`, het verslag met uren en reflectie in
+`C++/MinecraftEffect/doc/Eindproject CSD 2C.pdf`.
